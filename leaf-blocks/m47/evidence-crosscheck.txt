@@ -1,0 +1,2 @@
+lower depth 15 [0,1659): 1,659/1,659 IDs, 59,001,796 nodes, checks against raw logs and two regenerated subpartitions passed
+upper depth 15 [1659,3316): 1,657/1,657 IDs, 86,068,565 nodes, checked 10 regenerated subpartitions

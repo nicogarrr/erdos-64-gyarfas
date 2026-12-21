@@ -1,33 +1,37 @@
 # Erdős Problem #64: cubic leaf blocks and cycle benchmarks
 
-A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **94 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
+A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **98 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
 
 The [reproducibility ZIP](erdos64-reproduction.zip) packages the source and evidence tree; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
 
-## Exact search at leaf-block order 45
+## Exact searches at leaf-block orders 45 and 47
 
-A cubic leaf block has one distinguished vertex of degree two and all other vertices of degree three. The bridge-block tree of a connected cubic graph with a bridge has at least two leaves, each a vertex-disjoint 2-connected leaf block. The degree sum of a leaf block is `3m - 1`, so its order `m` is odd. [De Vallibus, 1 December 2026](https://doi.org/10.5281/zenodo.24719655) ruled out leaf blocks through odd order 43 avoiding `C4`, `C8`, and `C16`. The enumeration here rules out order 45. Hence both leaf blocks have order at least 47 and the full graph has order at least `47 + 47 = 94`. No assumption about `C32` is needed for this deduction.
+A cubic leaf block has one distinguished vertex of degree two and all other vertices of degree three. The bridge-block tree of a connected cubic graph with a bridge has at least two leaves, each a vertex-disjoint 2-connected leaf block. The degree sum of a leaf block is `3m - 1`, so its order `m` is odd. [De Vallibus, 1 December 2026](https://doi.org/10.5281/zenodo.24719655) ruled out leaf blocks through odd order 43 avoiding `C4`, `C8`, and `C16`. The enumerations here rule out orders 45 and 47. Hence both leaf blocks have order at least 49 and the full graph has order at least `49 + 49 = 98`. No assumption about `C32` is needed for this deduction.
 
 | Leaf-block order | Covered shards | Shard nodes | Trunk nodes | Total including root | Complete leaves | Candidates |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 45 | 3,317 / 3,317 | 66,644,049 | 3,612 | 66,647,662 | 0 | 0 |
+| 47 | 3,317 / 3,317 | 149,250,535 | 3,612 | 149,254,148 | 0 | 0 |
 
-[Deterministic depth-15 manifest](leaf-blocks/depth15.manifest) · [All order-45 receipts](leaf-blocks/m45/receipts.log) · [Reconciliation](leaf-blocks/m45/reconciliation.txt) · [Method and controls](notes/root-bfs-enumeration.md).
+[Deterministic depth-15 manifest](leaf-blocks/depth15.manifest) · [Order-45 receipts](leaf-blocks/m45/receipts.log) and [reconciliation](leaf-blocks/m45/reconciliation.txt) · [Order-47 receipts](leaf-blocks/m47/receipts.log) and [reconciliation](leaf-blocks/m47/reconciliation.txt) · [Method and controls](notes/root-bfs-enumeration.md).
 
-The original search notes describe the algorithm, rather than serve as the status ledger. The order-45 closeout is recorded here and in the reconciliation. The [order-47 folder](leaf-blocks/m47/) contains the recorded partial runs; its unfinished shard is not counted toward a bound. No order-47 exclusion is claimed in this version.
+The original search notes describe the algorithm rather than serve as the status ledger. The [order-47 closeout](leaf-blocks/m47/) includes the 596 subshards that closed the last depth-15 shard.
 
 ### Replay the enumeration
 
-Requires a C++20 compiler, Python 3.10+, and a shell. Run from the repository root. The first three commands build and verify the separator and the published receipts; the next two replay all 3,317 subtrees and compare the receipts byte-for-byte:
+Requires a C++20 compiler, Python 3.10+, and a shell. Run from the repository root. For each order, build and verify the separator and the published receipts, then replay all 3,317 subtrees and compare the receipts byte-for-byte:
 
 ```sh
 g++ -std=c++20 -O3 leaf-blocks/src/exact.cpp -o /tmp/eg-exact
-/tmp/eg-exact split 45 15 > /tmp/eg-depth15.manifest
-cmp /tmp/eg-depth15.manifest leaf-blocks/depth15.manifest
-python3 leaf-blocks/src/reconcile.py 45 /tmp/eg-depth15.manifest \
-  leaf-blocks/m45/receipts.log --spine-nodes 3612 --combined /tmp/eg-m45-reconciled.log
-/tmp/eg-exact run 45 15 /tmp/eg-depth15.manifest 0 3317 > /tmp/eg-m45-replayed.log
-cmp /tmp/eg-m45-replayed.log leaf-blocks/m45/receipts.log
+for m in 45 47; do
+  /tmp/eg-exact split "$m" 15 > "/tmp/eg-depth15-m${m}.manifest"
+  cmp "/tmp/eg-depth15-m${m}.manifest" leaf-blocks/depth15.manifest
+  python3 leaf-blocks/src/reconcile.py "$m" "/tmp/eg-depth15-m${m}.manifest" \
+    "leaf-blocks/m${m}/receipts.log" --spine-nodes 3612
+  /tmp/eg-exact run "$m" 15 "/tmp/eg-depth15-m${m}.manifest" 0 3317 \
+    > "/tmp/eg-m${m}-replayed.log"
+  cmp "/tmp/eg-m${m}-replayed.log" "leaf-blocks/m${m}/receipts.log"
+done
 ```
 
 The full replay can be split into disjoint half-open shard ranges. A separate [adversarial test](leaf-blocks/src/audit.cpp) checks the incremental `C16` test against direct DFS and recomputes frontier invariants from scratch. See the [test output](leaf-blocks/audit.log) and [positive controls](leaf-blocks/controls-corrected.log). This is a computational enumeration using the same rooted-BFS approach as the cited work; the receipts let another reader audit coverage and rerun it. They are not a formal proof certificate or a second independent implementation of the enumerator.
