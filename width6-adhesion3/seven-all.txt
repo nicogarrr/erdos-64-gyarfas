@@ -1,0 +1,13 @@
+lines 7 types 76 circuits 213 complete 1 surviving 0 cycle_tests 817396
+order 0 1 3 6 2 4 5
+depth 1 patterns 0 trials 76 rejects 0 passes 76
+depth 2 patterns 0 trials 5776 rejects 0 passes 5776
+depth 3 patterns 1 trials 438976 rejects 434347 passes 4629
+depth 4 patterns 6 trials 351804 rejects 351804 passes 0
+depth 5 patterns 8 trials 0 rejects 0 passes 0
+depth 6 patterns 42 trials 0 rejects 0 passes 0
+depth 7 patterns 156 trials 0 rejects 0 passes 0
+C4 0
+C8 185614
+C16 596634
+C32 3903

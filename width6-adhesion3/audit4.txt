@@ -1,0 +1,9 @@
+four_lines_all_labelled 76 mask_types 31 triangle_prefixes 4629 full_assignments 33362176 surviving 0
+detected_set_mask 0 assignments 0
+detected_set_mask 1 assignments 11934
+detected_set_mask 2 assignments 3683633
+detected_set_mask 3 assignments 5586926
+detected_set_mask 4 assignments 9
+detected_set_mask 5 assignments 0
+detected_set_mask 6 assignments 20557176
+detected_set_mask 7 assignments 3522498
