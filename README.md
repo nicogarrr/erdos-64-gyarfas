@@ -32,6 +32,10 @@ cmp /tmp/eg-m45-replayed.log leaf-blocks/m45/receipts.log
 
 The full replay can be split into disjoint half-open shard ranges. A separate [adversarial test](leaf-blocks/src/audit.cpp) checks the incremental `C16` test against direct DFS and recomputes frontier invariants from scratch. See the [test output](leaf-blocks/audit.log) and [positive controls](leaf-blocks/controls-corrected.log). This is a computational enumeration using the same rooted-BFS approach as the cited work; the receipts let another reader audit coverage and rerun it. They are not a formal proof certificate or a second independent implementation of the enumerator.
 
+## Degree-five lifts with monodromy A₅
+
+The [lift census](lifts/) covers 276 specified cubic bases: the two Loupekine snarks and 274 nonbipartite bases from Markström's catalog at orders 26 and 28. No degree-five lift in this family avoids all the required cycle lengths. Across the order-26 and order-28 bases, 1 and 53 lifts, respectively, avoid all of `C4`, `C8`, and `C16`; every one has a `C32`. The [replay package](lifts/replay.zip) includes all case logs and code. Explicit order-130 and order-140 examples have edge-checked witnesses at lengths 32, 64, and 128. This computation does not cover other base graphs or covers with other monodromy groups.
+
 ## Explicit cubic graphs
 
 `Ck` counts unoriented simple cycles of length `k`. For the 120-vertex graph the entries marked `present` are existence witnesses, not full counts.
