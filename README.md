@@ -2,7 +2,11 @@
 
 A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **98 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
 
-The [reproducibility ZIP](erdos64-reproduction.zip) packages the source and evidence tree; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
+The [reproducibility ZIP](erdos64-reproduction.zip) packages the bridged-family evidence; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
+
+## Separate conditional result: one seven-vertex bag spanned by a C7
+
+Assuming the coverage of [Michael Devine's table of pieces](https://zenodo.org/records/25435344), a finite simple graph of minimum degree at least three with a tree decomposition having exactly one bag of size seven, all others of size at most six, and a C7 on the seven-vertex bag has a cycle of length 4, 8, 16 or 32. The C7 may have chords. The [proof and reproducible filter](single-bag-c7/) check 10,412 profiles and 3,704,040 contact assignments up to rotation, with none compatible. This is not a result for all treewidth-six graphs or a solution of the conjecture.
 
 ## Exact searches at leaf-block orders 45 and 47
 

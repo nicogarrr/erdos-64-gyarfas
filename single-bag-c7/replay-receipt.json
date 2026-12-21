@@ -1,0 +1,23 @@
+{
+  "rows": {
+    "3": 31,
+    "4": 3567,
+    "5": 436305
+  },
+  "type_counts": {
+    "3": 4,
+    "4": 179,
+    "5": 10229
+  },
+  "checked_injections": {
+    "3": 120,
+    "4": 21480,
+    "5": 3682440
+  },
+  "total_checked": 3704040,
+  "survivors": 0,
+  "controls": [
+    "unrestricted distances admit a triple",
+    "three star terminals cannot all be distance 3"
+  ]
+}

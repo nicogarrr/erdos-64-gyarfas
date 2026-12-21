@@ -1,0 +1,6 @@
+canonical plain SHA-256: 1148d879b1197822f9a34e58071932de236cc8f69013b19dc097f9613b376452
+per k: rows, profiles, all-labeled injections, modulo rotations, survivors, profiles with no zero pair-mask
+3 31 4 840 120 0 1
+4 3567 179 150360 21480 0 3
+5 436305 10229 25777080 3682440 0 25
+all 16384 chord subsets: 10965 min degree >=3; 0 of those C4-free
