@@ -1,0 +1,23 @@
+{
+  "m": 47,
+  "original_depth": 15,
+  "range_start_included": 1659,
+  "range_end_excluded": 3317,
+  "expected_shards": 1658,
+  "finished_shards": 1657,
+  "missing_shard_ids": [
+    3316
+  ],
+  "totals": {
+    "nodes": 86068565,
+    "leaves": 0,
+    "solutions": 0
+  },
+  "sha256": {
+    "tasks47": "e979dd44fe619410bca441ea0c32dbb064cfae0ec4bd4db65375e55ef68cc1da",
+    "exact.cpp": "595e9395ed5758b45af6c4e5dcf472d5c0ac79cd544fbcbb8be1a8b0b665bbb0",
+    "subsplit.cpp": "73bd388a7f4612f139d2742e2831dd326c57ec7cb5b9529357f9525f33e8a68d",
+    "batch.py": "994d7ae4570ae731733d01b5245ce1f31f037818a00a416572e2a71534ba486d",
+    "controls.cpp": "3eabdbde30f843915d41d8db87951715fe45462fe255ed76fbe7f5bc16aed239"
+  }
+}

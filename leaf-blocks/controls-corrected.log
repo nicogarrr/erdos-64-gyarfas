@@ -1,0 +1,7 @@
+spine n=15 nodes=6202 shards=0 leaves=544 solutions=544
+spine n=23 nodes=33799 shards=0 leaves=4 solutions=4
+spine n=25 nodes=238051 shards=0 leaves=109 solutions=109
+spine n=27 nodes=2124112 shards=0 leaves=1904 solutions=1904
+spine n=29 nodes=23230607 shards=0 leaves=26558 solutions=26558
+spine n=31 nodes=232656 shards=0 leaves=0 solutions=0
+spine n=33 nodes=527284 shards=0 leaves=0 solutions=0

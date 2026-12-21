@@ -1,0 +1,2 @@
+C16 edge-closure check: 22351 positive, 3649 negative, zero direct/MITM mismatches
+Root-BFS frontier invariants: 92792 prefixes in 2994 random bridgeless completions; 204 size-two cuts; root types 2848/146; zero mismatches

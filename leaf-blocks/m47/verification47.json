@@ -1,0 +1,32 @@
+{
+  "order": 47,
+  "split": 15,
+  "range_half_open": [
+    0,
+    1659
+  ],
+  "coverage": 1659,
+  "manifest_sha256": "e979dd44fe619410bca441ea0c32dbb064cfae0ec4bd4db65375e55ef68cc1da",
+  "batch_summaries": 33,
+  "subpartition": {
+    "753": {
+      "subspine_nodes": 54,
+      "child_nodes": 652031,
+      "child_count": 171,
+      "total": 652085,
+      "child_summaries": 22,
+      "child_manifest_sha256": "9fb235858e52f2452d838d84611a59392e4d0bcea2c25701597618e6cb6541a4"
+    },
+    "1514": {
+      "subspine_nodes": 21,
+      "child_nodes": 1045657,
+      "child_count": 88,
+      "total": 1045678,
+      "child_summaries": 11,
+      "child_manifest_sha256": "fd4cc66d8f8b8c1f14b95d5c46515d0fce7599d527ec889ecb3a999048208b15"
+    }
+  },
+  "shard_nodes": 59001796,
+  "leaves": 0,
+  "candidates": 0
+}

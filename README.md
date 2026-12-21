@@ -2,7 +2,7 @@
 
 A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **94 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
 
-[Download the reproducibility package](erdos64-reproduction.zip). Unpack it to access the source, manifest, receipts, edge lists, and artifact checksums under the paths below. GitHub also renders this summary separately.
+The [reproducibility ZIP](erdos64-reproduction.zip) packages the source and evidence tree; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
 
 ## Exact search at leaf-block order 45
 
@@ -12,9 +12,9 @@ A cubic leaf block has one distinguished vertex of degree two and all other vert
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 45 | 3,317 / 3,317 | 66,644,049 | 3,612 | 66,647,662 | 0 | 0 |
 
-Deterministic depth-15 manifest (`leaf-blocks/depth15.manifest`) · All order-45 receipts (`leaf-blocks/m45/receipts.log`) · Reconciliation (`leaf-blocks/m45/reconciliation.txt`) · Method and controls (`notes/root-bfs-enumeration.md`).
+[Deterministic depth-15 manifest](leaf-blocks/depth15.manifest) · [All order-45 receipts](leaf-blocks/m45/receipts.log) · [Reconciliation](leaf-blocks/m45/reconciliation.txt) · [Method and controls](notes/root-bfs-enumeration.md).
 
-The original search notes describe the algorithm, rather than serve as the status ledger. The order-45 closeout is recorded here and in the reconciliation. The order-47 folder (`leaf-blocks/m47/`) contains the recorded partial runs; its unfinished shard is not counted toward a bound. No order-47 exclusion is claimed in this version.
+The original search notes describe the algorithm, rather than serve as the status ledger. The order-45 closeout is recorded here and in the reconciliation. The [order-47 folder](leaf-blocks/m47/) contains the recorded partial runs; its unfinished shard is not counted toward a bound. No order-47 exclusion is claimed in this version.
 
 ### Replay the enumeration
 
@@ -30,7 +30,7 @@ python3 leaf-blocks/src/reconcile.py 45 /tmp/eg-depth15.manifest \
 cmp /tmp/eg-m45-replayed.log leaf-blocks/m45/receipts.log
 ```
 
-The full replay can be split into disjoint half-open shard ranges. A separate adversarial test (`leaf-blocks/src/audit.cpp`) checks the incremental `C16` test against direct DFS and recomputes frontier invariants from scratch. See the test output (`leaf-blocks/audit.log`) and positive controls (`leaf-blocks/controls-corrected.log`). This is a computational enumeration using the same rooted-BFS approach as the cited work; the receipts let another reader audit coverage and rerun it. They are not a formal proof certificate or a second independent implementation of the enumerator.
+The full replay can be split into disjoint half-open shard ranges. A separate [adversarial test](leaf-blocks/src/audit.cpp) checks the incremental `C16` test against direct DFS and recomputes frontier invariants from scratch. See the [test output](leaf-blocks/audit.log) and [positive controls](leaf-blocks/controls-corrected.log). This is a computational enumeration using the same rooted-BFS approach as the cited work; the receipts let another reader audit coverage and rerun it. They are not a formal proof certificate or a second independent implementation of the enumerator.
 
 ## Explicit cubic graphs
 
@@ -38,9 +38,9 @@ The full replay can be split into disjoint half-open shard ranges. A separate ad
 
 | Order | C4 | C8 | C16 | C32 | C64 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 60 (`benchmarks/n60.edges`) | 0 | 0 | 23 | 201,508 (`benchmarks/n60-c32-witness.txt`) | Does not fit |
-| 62 (`benchmarks/n62.edges`) | 0 | 0 | 12 | 229,914 (`benchmarks/n62-c32-witness.txt`) | Does not fit |
-| 120 (`constructions/a5-lift/best120.edges`) | 0 | 0 | 0 | Present (`constructions/a5-lift/best120.report`) | Present (`constructions/a5-lift/best120.report`) |
+| [60](benchmarks/n60.edges) | 0 | 0 | 23 | [201,508](benchmarks/n60-c32-witness.txt) | Does not fit |
+| [62](benchmarks/n62.edges) | 0 | 0 | 12 | [229,914](benchmarks/n62-c32-witness.txt) | Does not fit |
+| [120](constructions/a5-lift/best120.edges) | 0 | 0 | 0 | [Present](constructions/a5-lift/best120.report) | [Present](constructions/a5-lift/best120.report) |
 
 The order-60 and order-62 examples extend [Fabian Arévalo's benchmark series](https://fabianarevalo.com/erdos-gyarfas), whose explicit order-56 and order-58 examples have 56 and 37 16-cycles, respectively, with no 4- or 8-cycles. These are different orders, so this is a comparison of examples, not a same-order record or optimality claim. The 120-vertex non-abelian lift is a construction seed, not a smallest-order example. None is a counterexample.
 
@@ -52,4 +52,4 @@ python3 constructions/a5-lift/verify_mitm.py \
 sha256sum -c SHA256SUMS
 ```
 
-The benchmark search archive (`benchmarks/search-pilot.zip`), lift replay archive (`constructions/a5-lift/replay.zip`), and 3-pole pilot archive (`constructions/three-pole-pilot.zip`) provide construction code and logs. The 3-pole pilots contain no clean pair to splice and imply no exclusion for entire orders.
+The [benchmark search archive](benchmarks/search-pilot.zip), [lift replay archive](constructions/a5-lift/replay.zip), and [3-pole pilot archive](constructions/three-pole-pilot.zip) provide construction code and logs. The 3-pole pilots contain no clean pair to splice and imply no exclusion for entire orders.
