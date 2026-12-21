@@ -1,0 +1,17 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+Checking Erdos64Small.lean
+'Erdos64.forkC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64.cubicBipartite_small_hasC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Erdos64Subdivision.lean
+'Erdos64.cubicMulti_small_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64.theta_small_hasC8_or_C16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64.parallel_subdivision_hasC8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64.square_subdivision_hasC16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Erdos64TutteCoxeter.lean
+'Erdos64.TutteCoxeter.explicitThetaInj' does not depend on any axioms
+'Erdos64.TutteCoxeter.explicitThetaEdges' does not depend on any axioms
+Checking Erdos64Cover.lean
+'_private.Erdos64Cover.0.Erdos64.edgePerm' does not depend on any axioms
+'_private.Erdos64Cover.0.Erdos64.embeddedInj' depends on axioms: [propext]
+'_private.Erdos64Cover.0.Erdos64.embeddedForward' does not depend on any axioms
+'Erdos64.tutte_coxeter_cover_small' depends on axioms: [propext, Classical.choice, Quot.sound]
