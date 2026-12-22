@@ -1,0 +1,10 @@
+n=20 t=7 lmax_thr=15 all_del=0 bad=0
+graphs=510489 bridged=12671 ham=495991 nonham=14498 nonham_bridgeless=1827
+elig=50693 elig_d>=6=3538 elig_nonham=50693 elig_nonham_d>=6=3538
+surv=6348 surv_d>=6=96 surv_nonham=6348 surv_nonham_d>=6=96
+d_hist_elig: d2=13961 d3=9078 d4=18268 d5=5848 d6=2416 d7=919 d8=184 d9=19
+d_hist_surv: d2=3600 d3=1737 d4=679 d5=236 d6=70 d7=23 d8=3
+d_hist_surv_nonham: d2=3600 d3=1737 d4=679 d5=236 d6=70 d7=23 d8=3
+ham_nodes=31615247 lmax_nodes=4228468 maxpaths=224 maxcycles=489
+marks_d6 total=3055104 valid=0 valid_a_ge11=0 fail C4=2991823 C8=63281 C16=0 C32=0 Smax=0 Smin=0
+time_wall=6.50s
