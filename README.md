@@ -65,3 +65,10 @@ sha256sum -c SHA256SUMS
 ```
 
 The [benchmark search archive](benchmarks/search-pilot.zip), [lift replay archive](constructions/a5-lift/replay.zip), and [3-pole pilot archive](constructions/three-pole-pilot.zip) provide construction code and logs. The 3-pole pilots contain no clean pair to splice and imply no exclusion for entire orders.
+
+## Separate updates: R31 and oriented triangle centres
+
+The following packages contain separate claims, proof notes, checks, and manifests. A scoped exclusion or case does not close the problem.
+
+- [One analytical R31 exclusion, no census change](notes/r31-73-130/README.md) ([reproduction package](notes/r31-73-130/reproduction.zip)).
+- [Order-20 oriented triangle-centre bound](notes/oriented-centres-order20/README.md) ([reproduction package](notes/oriented-centres-order20/reproduction.zip)).

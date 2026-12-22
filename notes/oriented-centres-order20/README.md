@@ -1,0 +1,6 @@
+# Erdős #64: a finite bound for oriented triangle centres
+Let J be simple, 2-degenerate, of maximum degree at most four, and oriented with each in- and outdegree at most two. For a cycle of length r, let q count the vertices that are not sinks on that cycle. Suppose no interval [r+q,r+2q] contains a power of two. If J has at least 20 vertices then 2|V(J)|−|E(J)| is at least 11.
+
+The producer note explains the reduction to order 20, the argument connecting orientations to consecutive possible cycle lengths in a specified disjoint triangle construction, and how to run the two orientation checks. The finite search depends on the exhaustiveness of a previously audited graph catalogue, not on a new reproduction of that catalogue. Of the 59,198 rows, 2,056 have no C16 and just 24 of those have maximum degree at most four. All 24 fail the orientation constraints. The additional code in `audit/` independently checks the C16 filter and the orientation obstruction. The local triangle-lifting idea is credited to Martínez: https://www.erdosproblemaday.com/submission/dfnrxx . The public review does not establish the separate asymptotic flow or grid-minor claims.
+
+This is a different deficit from the degree-three shortfall for order-34 poles. It adds no D34 root credit, closes no run, and does not solve #64.

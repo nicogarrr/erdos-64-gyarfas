@@ -1,0 +1,6 @@
+# Erdős #64: one analytic R31 exclusion
+This note concerns just `R31_V02_D1_`, prefix `(73,130)`, rim 31, target 2, initial ear 1, profile `early`. The parent frontier has 36 children and 130 is the last. This is not a claim about another R31 prefix, the whole root or the Erdős–Gyárfás conjecture.
+
+The two recorded ears are 1–31–4 and 3–32–33–27. From the 37 fixed edges, path and earlier-ear exclusions leave only neighbours 3,33 for vertex 32 and 27,32 for vertex 33. They are adjacent and forced to be the two degree-two ports, which must be nonadjacent in this search contract. An existing simple path persists under edge addition and a strictly earlier eligible ear would contradict the recorded history of the prefix. Run `python3 verify.py` after checking `SHA256SUMS`. The checker reads the fixed graph and forbiddance witnesses; the proof does not treat the original execution cap as a negative result.
+
+The 3,083-job ledger baseline reported in v0.4 stays 2,906 execution closures and 177 CAP. Treating just this branch as analytically excluded leaves 176 analytically open CAP, while retaining the original CAP receipt. The unrelated 201-root census stays 191/201 and receives no new root credit. No complete run archive or private search inventory is included here.
