@@ -2,6 +2,13 @@
 
 Author and contact: **Nicolás Iglesias García** ([nicoiglesiasgarcia10@gmail.com](mailto:nicoiglesiasgarcia10@gmail.com)). See the [authorship manifest](AUTHORSHIP.json).
 
+## Paper and related work
+
+- [Current paper on Zenodo](https://zenodo.org/records/25520900) · [version DOI](https://doi.org/10.5281/zenodo.25520900) · [all versions](https://doi.org/10.5281/zenodo.25513086).
+- [Erdős Problems: #64](https://www.erdosproblems.com/64) · [Erdős Problem a Day: #64](https://erdosproblemaday.com/problem/64).
+- [Public PARTIAL review of the bridged-family bound](https://www.erdosproblemaday.com/submission/rnuwcx). It does not review the newer R31 exclusion or the oriented triangle-centre lemma.
+- The [earlier combined report](https://doi.org/10.5281/zenodo.25511479) also discussed #19. The separate [#19 reproducibility repository](https://github.com/nicogarrr/erdos-19-efl-n15) concerns a different problem.
+
 A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **98 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
 
 The [reproducibility ZIP](erdos64-reproduction.zip) packages the bridged-family evidence; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
