@@ -1,5 +1,7 @@
 # Erdős Problem #64: cubic leaf blocks and cycle benchmarks
 
+Author and contact: **Nicolás Iglesias García** ([nicoiglesiasgarcia10@gmail.com](mailto:nicoiglesiasgarcia10@gmail.com)). See the [authorship manifest](AUTHORSHIP.json).
+
 A computational partial result for the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64). Every finite simple connected cubic graph with a bridge that avoids cycles of lengths 4, 8, and 16 has at least **98 vertices**. This is a bound for the bridged cubic family, not a resolution of the conjecture.
 
 The [reproducibility ZIP](erdos64-reproduction.zip) packages the bridged-family evidence; [its SHA-256 checksum](erdos64-reproduction.zip.sha256) is available separately.
