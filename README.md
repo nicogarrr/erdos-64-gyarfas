@@ -1,4 +1,4 @@
-# Erdős Problem #64: cubic leaf blocks and cycle benchmarks
+# Erdős Problem #64: A Three-Port Obstruction and an Audited Partial Census
 
 Author and contact: **Nicolás Iglesias García** ([nicoiglesiasgarcia10@gmail.com](mailto:nicoiglesiasgarcia10@gmail.com)). See the [authorship manifest](AUTHORSHIP.json).
 
