@@ -4,6 +4,7 @@
 References: estrato5-ataque-20261222/INFORME.md sections 3-5 and
 shard10-64.log / shard10-64.surv.txt in that directory.
 """
+import argparse
 import re
 import sys
 
@@ -108,18 +109,24 @@ def edges(g):
             idx += 1
     return e
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("producer_survivors", nargs="?", help="optional producer-format graph6 register")
+args = parser.parse_args()
 mine = load("surv10.txt")
-prod = load("../estrato5-ataque-20261222/shard10-64.surv.txt")
-if len(mine) != 4104 or len(prod) != 4104:
-    fails.append(f"surv counts mine={len(mine)} prod={len(prod)}")
-else:
-    for x, y in zip(mine, prod):
-        if x[1:] != y[1:]:
-            fails.append(f"surv record fields differ: {x} vs {y}")
+if len(mine) != 4104:
+    fails.append(f"surv counts mine={len(mine)}")
+if args.producer_survivors:
+    prod = load(args.producer_survivors)
+    if len(prod) != 4104:
+        fails.append(f"surv counts producer={len(prod)}")
+    for i, (x, y) in enumerate(zip(mine, prod), 1):
+        if len(x) < 3 or len(y) < 3 or x[1:] != y[1:]:
+            fails.append(f"surv record fields differ at row {i}")
             break
         port = tuple(sorted((int(y[1]), int(y[2]))))
-        if edges(y[0]) - edges(x[0]) != {port}:
-            fails.append(f"surv graphs differ by more than port edge: {x} {y}")
+        producer_edges = edges(y[0])
+        if port not in producer_edges or edges(x[0]) != producer_edges - {port}:
+            fails.append(f"surv graphs do not differ by exactly the producer port edge at row {i}")
             break
 
 if fails:
@@ -127,5 +134,9 @@ if fails:
     for f in fails:
         print(" -", f)
     sys.exit(1)
-print("VERIFY PASS: t8 all-del exact, t7 exact, shard10/64 exact, "
-      "surv records 4104/4104 in order (cubic vs core = port edge)")
+message = "VERIFY PASS: archived t8/t7 backtest logs, shard10/64 counters, 4104 replica survivor records"
+if args.producer_survivors:
+    message += "; producer and replica records agree in order (cubic vs core = port edge)"
+else:
+    message += "; producer register not supplied"
+print(message)

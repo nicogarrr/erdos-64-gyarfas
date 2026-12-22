@@ -101,20 +101,14 @@ nodos DFS difieren por implementación y no se comparan.
    shard u otro) con su código para dar t≤4 por aceptado en cabina.
 5. Fuera de alcance: con puentes, a<11, b>22, t≤4, pieza34 general y #64.
 
-## Reproducción
+## Reproducción desde este repositorio
 
 ```sh
-gcc -O3 -march=native -Wall -Wextra -o replay replay.c
-./replay --selftest
-../estrato5-ataque-20261222/tools/minibaum5 18 3 g s 2>backtest18.gen.err \
-  | ./replay --n=18 --all-del --surv-out=surv18.txt | tee backtest18.log
-../estrato5-ataque-20261222/tools/minibaum5 20 3 g s 2>backtest20.gen.err \
-  | ./replay --n=20 --surv-out=surv20.txt | tee backtest20.log
-../estrato5-ataque-20261222/tools/minibaum5 24 3 g s m 10 64 2>shard10.gen.err \
-  | ./replay --n=24 --surv-out=surv10.txt | tee shard10.log
-python3 verify.py   # VERIFY PASS
+bash appendices/piece34-t5-shard10/run-replay.sh
 ```
 
-Artefactos: `replay.c`, `verify.py`, logs `selftest/backtest18/backtest20/
-shard10/verify`, registros `surv18/surv20/surv10.txt`, stderr de generador.
-Hashes en `SHA256SUMS.txt`. Sin publicar en cabina ni editar hitos.
+El script descarga `minibaum5.c` de la [página oficial de Gunnar Brinkmann](https://caagt.ugent.be/minibaum/), comprueba su SHA-256 antes de compilar y usa los argumentos exactos `24 3 g s m 10 64`. Recompila la réplica, ejecuta su autocontrol, vuelve a generar todo el shard y compara los supervivientes byte a byte y todos los contadores salvo el tiempo de pared. También comprueba los contadores en los dos logs históricos de backtest, pero no vuelve a ejecutar esos dos backtests en esta orden.
+
+Para comprobar además los 4.104 registros contra el formato del productor, facilita el fichero original ordenado como argumento al script. El registro del productor no se redistribuye aquí. La comprobación compara todos los demás campos y exige que la arista entre puertos sea la única diferencia entre cada grafo cúbico del productor y su núcleo en la réplica. Sin ese argumento, la réplica completa sigue siendo reproducible contra su propia salida archivada, pero no se verifica el cruce con el original del productor.
+
+Los hashes de los archivos de este snapshot están en `SHA256SUMS.snapshot` en la raíz del repositorio. `verify.log` conserva el recibo de la comparación histórica original. No hay cambio de alcance: un shard, no el censo global t=5 ni la exclusión t≤4.
